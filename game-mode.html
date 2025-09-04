@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Mode Selection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mode-selection-container">
+        <h1 class="game-title">Choose Game Mode</h1>
+        <div class="mode-buttons">
+            <button class="mode-button" onclick="startSinglePlayer()">Single Player (vs AI)</button>
+            <button class="mode-button" onclick="startTwoPlayer()">Two Player (Local)</button>
+        </div>
+        <button class="back-button" onclick="goBack()">Back to Home</button>
+    </div>
+
+    <script>
+        function startSinglePlayer() {
+            window.location.href = 'game board.html';  // Replace with navigation to single player page
+        }
+
+        function startTwoPlayer() {
+            window.location.href = 'game board.html';  // Replace with navigation to two player page
+        }
+
+        function goBack() {
+            window.location.href = 'indx.html'; // Update the path as necessary
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkers Game</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+
+        .game-board-container {
+            text-align: center;
+        }
+
+        .control-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(8, 60px);
+            grid-template-rows: repeat(8, 60px);
+            border: 2px solid #333;
+            margin: 20px auto;
+        }
+
+        .game-cell {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dark {
+            background-color: #8b5e3c;
+        }
+
+        .light {
+            background-color: #f0d9b5;
+        }
+
+        .piece {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .piece.player1 {
+            background-color: red;
+        }
+
+        .piece.player2 {
+            background-color: black;
+        }
+
+        .player-indicator, .timer {
+            margin: 10px 0;
+        }
+
+        .timer {
+            font-size: 18px;
+        }
+
+        .controls {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Game Board Screen -->
+    <div class="game-board-container" id="game-board">
+        <h1>Checkers Game</h1>
+        <div class="player-indicator" id="player-indicator">Player 1's Turn</div>
+        <div class="game-board" id="board">
+            <!-- Game cells will be populated here -->
+        </div>
+        <div class="timer" id="timer">Timer: 00:00</div>
+        <div class="controls">
+            <button class="control-button" onclick="pauseGame()">Pause</button>
+            <button class="control-button" onclick="resumeGame()" id="resume-button" style="display: none;">Resume</button>
+            <button class="control-button" onclick="restartGame()">Restart</button>
+            <button class="control-button" onclick="undoMove()">Undo</button>
+            <button class="control-button" onclick="replayGame()">Replay</button>
+        </div>
+    </div>
+
+    <script>
+        let timerInterval;
+        let currentPlayer = "Player 1";
+        let paused = false;
+
+        // Initialize the game board
+        window.onload = () => {
+            createBoard();
+            startTimer();
+        };
+
+        function createBoard() {
+            const board = document.getElementById("board");
+            board.innerHTML = ""; // Clear previous cells
+            for (let i = 0; i < 8; i++) {
+                for (let j = 0; j < 8; j++) {
+                    const cell = document.createElement("div");
+                    cell.className = "game-cell " + ((i + j) % 2 === 0 ? "light" : "dark");
+                    cell.dataset.row = i;
+                    cell.dataset.col = j;
+
+                    // Add pieces to initial positions
+                    if (i < 3 && (i + j) % 2 !== 0) {
+                        const piece = document.createElement("div");
+                        piece.className = "piece player2"; // Black pieces
+                        cell.appendChild(piece);
+                    } else if (i > 4 && (i + j) % 2 !== 0) {
+                        const piece = document.createElement("div");
+                        piece.className = "piece player1"; // Red pieces
+                        cell.appendChild(piece);
+                    }
+                    board.appendChild(cell);
+                }
+            }
+        }
+
+        function startTimer() {
+            let seconds = 0;
+            timerInterval = setInterval(() => {
+                if (!paused) {
+                    seconds++;
+                    const minutes = Math.floor(seconds / 60);
+                    const remainingSeconds = seconds % 60;
+                    document.getElementById("timer").innerText =
+                        `Timer: ${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+                }
+            }, 1000);
+        }
+
+        function pauseGame() {
+            paused = true;
+            clearInterval(timerInterval);
+            document.getElementById("resume-button").style.display = "inline-block";
+            alert("Game Paused");
+        }
+
+        function resumeGame() {
+            paused = false;
+            startTimer();
+            document.getElementById("resume-button").style.display = "none";
+            alert("Game Resumed");
+        }
+
+        function restartGame() {
+            clearInterval(timerInterval);
+            paused = false;
+            startTimer();
+            createBoard();
+            currentPlayer = "Player 1";
+            document.getElementById("player-indicator").innerText = currentPlayer + "'s Turn";
+            alert("Game Restarted");
+        }
+
+        function undoMove() {
+            alert("Undoing the last move..."); // Add functionality as required
+        }
+
+        function replayGame() {
+            alert("Replaying the game video..."); // Add functionality for replay
+        }
+    </script>
+</body>
+</html>
